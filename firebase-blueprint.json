@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Business profile, tax configuration, invoice numbering, and payment terms owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "taxId": { "type": "string", "maxLength": 60 },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "INR", "PKR", "AED", "CAD", "AUD", "SAR"] },
+        "defaultTaxRate": { "type": "number" },
+        "invoicePrefix": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Za-z0-9_-]+$" },
+        "nextInvoiceNumber": { "type": "integer" },
+        "defaultDueDays": { "type": "integer" },
+        "defaultNotes": { "type": "string", "maxLength": 600 },
+        "paymentTerms": { "type": "string", "maxLength": 600 },
+        "bankDetails": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "email", "phone", "address", "taxId", "currency", "defaultTaxRate", "invoicePrefix", "nextInvoiceNumber", "defaultDueDays", "defaultNotes", "paymentTerms", "bankDetails", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Customer or client record billed by the business.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contactPerson": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "taxId": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "contactPerson", "email", "phone", "address", "taxId", "notes", "createdAt", "updatedAt"]
+    },
+    "CatalogItem": {
+      "title": "CatalogItem",
+      "description": "Reusable product or service item with unit price and default tax rate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 300 },
+        "unitPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 24 },
+        "taxRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "sku", "description", "unitPrice", "unit", "taxRate", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Business invoice header with client snapshot, totals, payment summary, and status lifecycle.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9_-]+$" },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientEmail": { "type": "string", "maxLength": 160 },
+        "clientPhone": { "type": "string", "maxLength": 40 },
+        "clientAddress": { "type": "string", "maxLength": 300 },
+        "clientTaxId": { "type": "string", "maxLength": 60 },
+        "issueDate": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "dueDate": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "INR", "PKR", "AED", "CAD", "AUD", "SAR"] },
+        "status": { "type": "string", "enum": ["draft", "sent", "paid", "overdue", "void"] },
+        "subtotal": { "type": "number" },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxTotal": { "type": "number" },
+        "total": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "itemCount": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "terms": { "type": "string", "maxLength": 600 },
+        "paidAt": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNumber", "clientId", "clientName", "clientEmail", "clientPhone", "clientAddress", "clientTaxId", "issueDate", "dueDate", "currency", "status", "subtotal", "discountType", "discountValue", "discountAmount", "taxTotal", "total", "amountPaid", "balanceDue", "itemCount", "notes", "terms", "paidAt", "createdAt", "updatedAt"]
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "Line item belonging to a specific invoice subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 24 },
+        "unitPrice": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["ownerId", "description", "sku", "quantity", "unit", "unitPrice", "taxRate", "lineTotal", "sortOrder"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Recorded full or partial payment against an invoice.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "method": { "type": "string", "enum": ["cash", "bank_transfer", "card", "check", "other"] },
+        "reference": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "amount", "date", "method", "reference", "notes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/businessSettings/{ownerId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Per-user business profile and invoice defaults keyed by owner UID."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Client directory documents isolated per ownerId."
+    },
+    "/catalogItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CatalogItem" },
+      "description": "Reusable products and services catalog isolated per ownerId."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Invoice headers isolated per ownerId with void terminal state locking."
+    },
+    "/invoices/{invoiceId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/InvoiceItem" },
+      "description": "Line items subcollection gated by parent invoice ownership."
+    },
+    "/invoices/{invoiceId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment receipts subcollection gated by parent invoice ownership."
+    }
+  }
+}

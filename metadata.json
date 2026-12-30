@@ -1,0 +1,6 @@
+{
+  "name": "LedgerDesk",
+  "description": "Cloud invoicing app for managing invoices, clients, products, payments, and printable bills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
